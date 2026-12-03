@@ -43,6 +43,11 @@ export async function googlePublication(req:NextApiRequest,res:NextApiResponse){
   const now=new Date().toISOString();
   const payload={google_calendar_id:calendarId,google_event_id:eventId,google_etag:ev.etag||null,atividade:ev.summary,tipo:'Evento EAC',inicio:start,termino:ev.end?.dateTime||(ev.end?.date?ev.end.date+'T12:00:00-03:00':null),local:ev.location||null,status:'CONFIRMADO',source:'GOOGLE_EAC',publication_status:'PUBLICADO',aprovado_por:identity.user.id,aprovado_em:now,atualizado_em:now};
   const {error}=await db.from('eac_public_google_events').upsert(payload,{onConflict:'google_calendar_id,google_event_id'});
-  return error?res.status(503).json({success:false,error:'PUBLICATION_STORE_UNAVAILABLE'}):res.status(200).json({success:true,status:'PUBLICADO'});
+  if(error){
+   const dbCode=String((error as any)?.code||'UNKNOWN');
+   console.error('[calendar/google/publication] upsert_failed',{code:dbCode,message:String((error as any)?.message||''),details:String((error as any)?.details||''),hint:String((error as any)?.hint||'')});
+   return res.status(503).json({success:false,error:'PUBLICATION_STORE_UNAVAILABLE',dbCode});
+  }
+  return res.status(200).json({success:true,status:'PUBLICADO'});
  }catch{return res.status(502).json({success:false,error:'GOOGLE_LOOKUP_FAILED'});}
 }
