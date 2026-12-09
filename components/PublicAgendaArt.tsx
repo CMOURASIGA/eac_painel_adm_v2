@@ -193,11 +193,11 @@ export default function PublicAgendaArt({month,year,events,format,style,kind,cal
       </div>
       <div style={{position:'absolute',left:0,top:172,width:1080,height:272}}>
         <Torn fill={C.navy} points={P_BRUSH}/>
-        <div style={{position:'absolute',left:36,top:45,color:C.yellow,transform:'rotate(-12deg)'}}><Icon name="crown" size={76} color={C.yellow}/></div>
-        <div style={{position:'absolute',left:105,right:50,top:20,textAlign:'center',fontFamily:FONT_BODY,fontWeight:900,fontSize:96,lineHeight:'116px',color:'#fff'}}>AGENDA <span style={{color:C.yellow}}>EAC</span></div>
-        <div style={{position:'absolute',left:255,top:151,width:570,height:82,textAlign:'center'}}>
+        <div style={{position:'absolute',left:110,top:37,color:C.yellow,transform:'rotate(-12deg)'}}><Icon name="crown" size={58} color={C.yellow}/></div>
+        <div style={{position:'absolute',left:170,right:110,top:22,textAlign:'center',fontFamily:'Arial,sans-serif',fontWeight:800,fontSize:84,lineHeight:'112px',letterSpacing:-2,color:'#fff'}}>AGENDA <span style={{color:C.yellow}}>EAC</span></div>
+        <div style={{position:'absolute',left:250,top:145,width:580,height:82,textAlign:'center'}}>
           <Torn fill="#9bc5f4" points={P_STRIP}/>
-          <div style={{position:'relative',fontFamily:'Arial,sans-serif',fontWeight:800,fontSize:45,lineHeight:'82px'}}>{month.toUpperCase()} <span style={{color:C.navy,background:C.yellow,borderRadius:8,padding:'0 10px'}}>{year}</span></div>
+          <div style={{position:'relative',fontFamily:'Arial,sans-serif',fontWeight:800,fontSize:43,lineHeight:'76px'}}>{month.toUpperCase()} <span style={{color:C.navy,background:C.yellow,padding:'0 9px'}}>{year}</span></div>
         </div>
       </div>
       <svg width="90" height="75" viewBox="0 0 90 75" style={{position:'absolute',right:12,top:360}}><path d="M24 12l-9 18M43 14l4 23M64 8l14 15" stroke={C.yellow} strokeWidth="7" strokeLinecap="round" fill="none"/></svg>
@@ -211,11 +211,11 @@ export default function PublicAgendaArt({month,year,events,format,style,kind,cal
         return <div key={e.id} style={{position:'absolute',left:48,top:first+i*(h+6+gap),width:984,height:h+6,display:'flex',borderRadius:28,overflow:'hidden',background:'#fffefa',border:'2px solid #e6c76b',boxSizing:'border-box'}}>
           <DateBadge e={e} h={h} width={h*1.28} bg={colors[i%4]} fg={fg}/>
           <div style={{flex:1,minWidth:0,position:'relative',height:h,color:C.navy,background:'#fffefa',fontFamily:'Arial,sans-serif'}}>
-            {label&&<div style={{position:'absolute',left:26,right:12,top:h*.06,height:h*.20,lineHeight:`${h*.20}px`,fontSize:compact?13:17,fontWeight:700,color:'#2864a3',whiteSpace:'nowrap'}}>{label}</div>}
-            <div style={{position:'absolute',left:26,right:12,top:label?h*.31:h*.16,height:h*.34,lineHeight:`${h*.34}px`,fontWeight:700,fontSize:Math.min(h*.27,compact?25:36,Math.floor(1240/Math.max(34,name.length))),whiteSpace:'nowrap'}}>{name}</div>
-            <div style={{position:'absolute',left:26,right:12,top:h*.72,height:h*.22,lineHeight:`${h*.22}px`,fontWeight:400,color:'#52647b',fontSize:Math.min(h*.19,24),whiteSpace:'nowrap'}}>
-              <span style={{position:'absolute',left:0,top:0,width:h*.21,height:h*.22}}><Icon name="clock" size={h*.19} color='#52647b'/></span>
-              <span style={{position:'absolute',left:h*.27,top:0,height:h*.22,lineHeight:`${h*.22}px`}}>{eventTime(e)}</span>
+            {label&&<div style={{position:'absolute',left:26,right:12,top:h*.09,height:h*.20,lineHeight:`${h*.20}px`,fontSize:compact?15:18,fontWeight:700,color:'#2864a3',whiteSpace:'nowrap'}}>{label}</div>}
+            <div style={{position:'absolute',left:26,right:12,top:label?h*.29:h*.17,height:h*.32,lineHeight:`${h*.32}px`,fontWeight:700,fontSize:Math.min(h*.29,compact?26:36,Math.floor(1240/Math.max(34,name.length))),whiteSpace:'nowrap'}}>{name}</div>
+            <div style={{position:'absolute',left:26,right:12,top:h*.65,height:h*.24,lineHeight:`${h*.24}px`,fontWeight:600,color:'#344b68',fontSize:Math.min(h*.21,25),whiteSpace:'nowrap'}}>
+              <span style={{position:'absolute',left:0,top:h*.025,width:h*.21,height:h*.22}}><Icon name="clock" size={h*.19} color='#344b68'/></span>
+              <span style={{position:'absolute',left:h*.27,top:0,height:h*.24,lineHeight:`${h*.24}px`}}>{eventTime(e)}</span>
             </div>
           </div>
           <div style={{width:120,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
@@ -227,11 +227,11 @@ export default function PublicAgendaArt({month,year,events,format,style,kind,cal
       })}
       {entries.length===0&&<div style={{position:'absolute',top:590,left:100,right:100,textAlign:'center',fontSize:42,fontWeight:900}}>Novos eventos serão divulgados em breve!</div>}
       {extra>0&&<div style={{position:'absolute',top:918,right:48,fontSize:20,color:C.navy,fontWeight:900}}>+{extra} eventos no calendário completo</div>}
-      <div style={{position:'absolute',left:56,top:963,width:430,height:76,transform:'rotate(-3deg)',textAlign:'center'}}>
+      <div style={{position:'absolute',left:56,top:967,width:530,height:65,transform:'rotate(-1deg)',textAlign:'center'}}>
         <Torn fill={C.yellow} points={P_STRIP}/>
-        <div style={{position:'relative',paddingTop:8,fontWeight:900,fontSize:26,lineHeight:1.08}}>Tem mais coisa<br/>vindo por aí!</div>
+        <div style={{position:'relative',paddingTop:12,fontWeight:800,fontSize:27,lineHeight:'35px'}}>Tem mais coisa vindo por aí!</div>
       </div>
-      <svg width="160" height="80" viewBox="0 0 160 80" style={{position:'absolute',left:495,top:956}}><path d="M5 15 Q75 0 100 58 M81 48L100 58L111 39" stroke={C.navy} strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round"/><path d="M126 27c-16-18-28 4 0 23 28-19 16-41 0-23z" stroke={C.red} strokeWidth="4" fill="none"/></svg>
+      <svg width="160" height="80" viewBox="0 0 160 80" style={{position:'absolute',left:590,top:961}}><path d="M5 15 Q75 0 100 58 M81 48L100 58L111 39" stroke={C.navy} strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round"/><path d="M126 27c-16-18-28 4 0 23 28-19 16-41 0-23z" stroke={C.red} strokeWidth="4" fill="none"/></svg>
       <div style={{position:'absolute',left:0,top:1045,width:1080,height:305}}><Torn fill={C.navy} points={P_FOOT}/></div>
       <img src={qrData} alt="QR Code da agenda pública" style={{position:'absolute',left:48,top:1090,width:190,height:190,padding:8,background:'#fff',borderRadius:14,boxSizing:'border-box'}}/>
       <div style={{position:'absolute',left:258,top:1080,width:400,color:'#fff'}}>
