@@ -178,12 +178,13 @@ export default function PublicAgendaArt({month,year,events,format,style,kind,cal
   /* Monthly feed: approved youthful collage, with live events and original assets. */
   if(format==='feed'&&style==='colagem'&&kind==='mes'){
     const colors=[C.red,C.blue,C.green,C.yellow];
-    const h=entries.length<=2?150:entries.length===3?122:entries.length===4?100:entries.length===5?86:74;
+    const h=entries.length<=2?150:entries.length===3?122:entries.length===4?102:entries.length===5?86:70;
     const gap=entries.length<=2?24:entries.length<=4?16:10;
-    const areaHeight=500;
-    const first=434+Math.max(0,(areaHeight-(entries.length*(h+6)+Math.max(0,entries.length-1)*gap))/2);
+    const areaHeight=490;
+    const first=450+Math.max(0,(areaHeight-(entries.length*(h+6)+Math.max(0,entries.length-1)*gap))/2);
     return <div style={{...root,background:'#f8f1e4'}}>
       <style>{FONT_CSS}</style>
+      <svg width="1080" height="1350" style={{position:'absolute',inset:0,pointerEvents:'none'}} aria-hidden="true"><defs><pattern id="eacPaperDots" width="29" height="31" patternUnits="userSpaceOnUse"><circle cx="3" cy="5" r=".8" fill="#927c58" opacity=".15"/><circle cx="19" cy="23" r=".65" fill="#927c58" opacity=".12"/></pattern></defs><rect width="1080" height="1350" fill="url(#eacPaperDots)"/></svg>
       <div style={{position:'absolute',left:48,top:38}}>{wordmark(102)}</div>
       <div style={{position:'absolute',top:24,right:36}}>{seal(145)}</div>
       <div style={{position:'absolute',left:350,top:34,width:380,height:124,transform:'rotate(-3deg)',textAlign:'center'}}>
@@ -193,20 +194,26 @@ export default function PublicAgendaArt({month,year,events,format,style,kind,cal
       <div style={{position:'absolute',left:0,top:172,width:1080,height:272}}>
         <Torn fill={C.navy} points={P_BRUSH}/>
         <div style={{position:'absolute',left:36,top:45,color:C.yellow,transform:'rotate(-12deg)'}}><Icon name="crown" size={76} color={C.yellow}/></div>
-        <div style={{position:'absolute',left:105,right:50,top:35,textAlign:'center',fontFamily:FONT_BLOCK,fontSize:90,lineHeight:1.15,color:'#fff'}}>AGENDA <span style={{color:C.yellow}}>EAC</span></div>
-        <div style={{position:'absolute',left:255,top:174,width:570,height:86,transform:'rotate(-2deg)',textAlign:'center'}}>
+        <div style={{position:'absolute',left:105,right:50,top:20,textAlign:'center',fontFamily:FONT_BODY,fontWeight:900,fontSize:96,lineHeight:'116px',color:'#fff'}}>AGENDA <span style={{color:C.yellow}}>EAC</span></div>
+        <div style={{position:'absolute',left:255,top:158,width:570,height:82,textAlign:'center'}}>
           <Torn fill="#9bc5f4" points={P_STRIP}/>
-          <div style={{position:'relative',fontFamily:FONT_BLOCK,fontSize:48,lineHeight:'86px'}}>{month.toUpperCase()} <span style={{background:C.yellow,padding:'0 8px'}}>{year}</span></div>
+          <div style={{position:'relative',fontFamily:FONT_BODY,fontWeight:900,fontSize:45,lineHeight:'82px'}}>{month.toUpperCase()} <span style={{color:C.navy,background:C.yellow,borderRadius:8,padding:'0 10px'}}>{year}</span></div>
         </div>
       </div>
-      <div style={{position:'absolute',left:0,top:400,width:75,height:420,transform:'rotate(-8deg)'}}><Torn fill={C.yellow} points={P_BRUSH}/></div>
+      <svg width="90" height="75" viewBox="0 0 90 75" style={{position:'absolute',right:12,top:360}}><path d="M24 12l-9 18M43 14l4 23M64 8l14 15" stroke={C.yellow} strokeWidth="7" strokeLinecap="round" fill="none"/></svg>
       {entries.map((e,i)=>{
         const fg=i%4===3?C.navy:'#fff';
-        return <div key={e.id} style={{position:'absolute',left:48,top:first+i*(h+6+gap),width:984,height:h+6,display:'flex',borderRadius:28,overflow:'hidden',background:'#fffefa',border:'3px solid #ffc928',boxSizing:'border-box'}}>
+        const title=normalizeEventTitle(e.atividade);
+        const match=title.match(/^([^|]+)\s*\|\s*(.+)$/);
+        const label=match?.[1].trim();
+        const name=match?.[2]||title;
+        const compact=entries.length>=5;
+        return <div key={e.id} style={{position:'absolute',left:48,top:first+i*(h+6+gap),width:984,height:h+6,display:'flex',borderRadius:28,overflow:'hidden',background:'#fffefa',border:'2px solid #e6c76b',boxSizing:'border-box'}}>
           <DateBadge e={e} h={h} width={h*1.28} bg={colors[i%4]} fg={fg}/>
-          <div style={{flex:1,minWidth:0,padding:'0 26px',display:'flex',justifyContent:'center',flexDirection:'column',gap:5,color:C.navy,background:'#fffefa'}}>
-            <div style={{fontWeight:900,fontSize:entries.length<=2?40:entries.length===3?34:entries.length<=5?29:25,lineHeight:1.08,overflowWrap:'anywhere'}}>{normalizeEventTitle(e.atividade)}</div>
-            <div style={{display:'flex',alignItems:'center',gap:10,fontWeight:900,fontSize:entries.length<=2?30:entries.length<=4?24:21,lineHeight:1.15}}><Icon name="clock" size={entries.length<=2?36:27} color={C.navy}/>{eventTime(e)}</div>
+          <div style={{flex:1,minWidth:0,padding:'0 26px',display:'flex',justifyContent:'center',flexDirection:'column',gap:0,color:C.navy,background:'#fffefa',fontFamily:FONT_BODY}}>
+            {label&&<div style={{fontSize:compact?14:19,fontWeight:800,color:'#2864a3',lineHeight:compact?'17px':'23px'}}>{label}</div>}
+            <div style={{fontWeight:900,fontSize:compact?(entries.length===6?22:27):entries.length<=2?39:32,lineHeight:1.08,overflowWrap:'anywhere'}}>{name}</div>
+            <div style={{display:'flex',alignItems:'center',gap:8,fontWeight:800,color:'#52647b',fontSize:compact?18:entries.length<=2?28:23,lineHeight:1.2}}><Icon name="clock" size={compact?19:27} color='#52647b'/>{eventTime(e)}</div>
           </div>
           <div style={{width:120,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
             <div style={{height:h*.66,width:h*.66,borderRadius:'50%',background:['#ffeaec','#e6efff','#e1f7ec','#fff4ce'][i%4],display:'flex',alignItems:'center',justifyContent:'center'}}>
@@ -217,15 +224,16 @@ export default function PublicAgendaArt({month,year,events,format,style,kind,cal
       })}
       {entries.length===0&&<div style={{position:'absolute',top:590,left:100,right:100,textAlign:'center',fontSize:42,fontWeight:900}}>Novos eventos serão divulgados em breve!</div>}
       {extra>0&&<div style={{position:'absolute',top:918,right:48,fontSize:20,color:C.navy,fontWeight:900}}>+{extra} eventos no calendário completo</div>}
-      <div style={{position:'absolute',left:56,top:949,width:430,height:98,transform:'rotate(-3deg)',textAlign:'center'}}>
+      <div style={{position:'absolute',left:56,top:951,width:430,height:88,transform:'rotate(-3deg)',textAlign:'center'}}>
         <Torn fill={C.yellow} points={P_STRIP}/>
-        <div style={{position:'relative',paddingTop:13,fontWeight:900,fontSize:30,lineHeight:1.08}}>Tem mais coisa<br/>vindo por aí!</div>
+        <div style={{position:'relative',paddingTop:10,fontWeight:900,fontSize:29,lineHeight:1.08}}>Tem mais coisa<br/>vindo por aí!</div>
       </div>
+      <svg width="160" height="80" viewBox="0 0 160 80" style={{position:'absolute',left:495,top:956}}><path d="M5 15 Q75 0 100 58 M81 48L100 58L111 39" stroke={C.navy} strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round"/><path d="M126 27c-16-18-28 4 0 23 28-19 16-41 0-23z" stroke={C.red} strokeWidth="4" fill="none"/></svg>
       <div style={{position:'absolute',left:0,top:1045,width:1080,height:305}}><Torn fill={C.navy} points={P_FOOT}/></div>
       <img src={qrData} alt="QR Code da agenda pública" style={{position:'absolute',left:48,top:1090,width:190,height:190,padding:8,background:'#fff',borderRadius:14,boxSizing:'border-box'}}/>
-      <div style={{position:'absolute',left:258,top:1080,width:420,color:'#fff'}}>
+      <div style={{position:'absolute',left:258,top:1080,width:400,color:'#fff'}}>
         <div style={{fontFamily:FONT_DISPLAY,fontSize:34,lineHeight:1.2}}>Já salva a data<br/>e chama a galera!</div>
-        <div style={{fontSize:22,fontWeight:800,marginTop:16}}>Acesse o calendário completo:</div>
+        <div style={{fontSize:20,fontWeight:800,marginTop:14}}>Acesse o calendário completo:</div>
         <div style={{background:C.yellow,color:C.navy,borderRadius:26,textAlign:'center',fontWeight:900,fontSize:20,padding:'9px 6px',marginTop:12,width:350}}>ESCANEIE O QR CODE</div>
       </div>
       <div style={{position:'absolute',right:0,bottom:0,width:410,height:420,zIndex:3,pointerEvents:'none',overflow:'hidden'}}>
