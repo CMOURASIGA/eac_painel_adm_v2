@@ -100,19 +100,29 @@ const weekDay=(v:string)=>{
   const day=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short'}).format(new Date(v));
   return ({Sun:'DOM.',Mon:'SEG.',Tue:'TER.',Wed:'QUA.',Thu:'QUI.',Fri:'SEX.',Sat:'SÁB.'} as Record<string,string>)[day]||day;
 };
+const eventTime=(e:E)=>{
+  const start=clock(e.inicio);
+  const end=e.termino?clock(e.termino):undefined;
+  return end&&end!==start?start+' às '+end:start;
+};
+
+/* Independent text boxes prevent baseline overlap during PNG capture. */
+function DateBadge({e,h,width,bg,fg}:{e:E;h:number;width:number;bg:string;fg:string}){
+  return <div style={{position:'relative',height:h,width,flexShrink:0,background:bg,color:fg,overflow:'hidden',boxSizing:'border-box',textAlign:'center'}}>
+    <span style={{position:'absolute',left:0,right:0,top:h*.08,height:h*.48,lineHeight:`${h*.48}px`,fontFamily:FONT_BODY,fontWeight:900,fontSize:h*.42,whiteSpace:'nowrap'}}>{dayOf(e.inicio)}</span>
+    <span style={{position:'absolute',left:0,right:0,top:h*.64,height:h*.23,lineHeight:`${h*.23}px`,fontFamily:FONT_BODY,fontWeight:900,fontSize:h*.17,whiteSpace:'nowrap'}}>{weekDay(e.inicio)}</span>
+  </div>;
+}
 const normalizeEventTitle=(value:string)=>value.replace(/p[oó]s[-\s]?encontro/gi,'Pós-encontro');
 
 function Card({e,i,h,big}:{e:E;i:number;h:number;big?:boolean}){
   const col=CARD_COLORS[i%4];
   return <section style={{display:'flex',height:h,flexShrink:0,background:'#fffefa',borderRadius:18,overflow:'hidden',boxShadow:'0 5px 14px rgba(10,30,70,.12)'}}>
-    <div style={{width:h*1.08,flexShrink:0,background:col.bg,color:col.fg,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center'}}>
-      <span style={{fontFamily:FONT_BLOCK,fontSize:h*.5,lineHeight:1}}>{dayOf(e.inicio)}</span>
-      <span style={{fontWeight:900,fontSize:h*.19,marginTop:4}}>{weekDay(e.inicio)}</span>
-    </div>
+    <DateBadge e={e} h={h} width={h*1.08} bg={col.bg} fg={col.fg}/>
     <div style={{flex:1,minWidth:0,padding:'0 28px',display:'flex',flexDirection:'column',justifyContent:'center',gap:big?14:8,color:C.navy}}>
       <strong style={{fontWeight:900,fontSize:big?40:h*.26,lineHeight:1.1,overflowWrap:'anywhere'}}>{normalizeEventTitle(e.atividade)}</strong>
       <span style={{display:'flex',alignItems:'center',gap:10,fontWeight:800,fontSize:big?27:h*.19}}>
-        <Icon name="clock" size={big?34:h*.25} color={C.navy}/>{clock(e.inicio)}{e.termino?' - '+clock(e.termino):''}
+        <Icon name="clock" size={big?34:h*.25} color={C.navy}/>{eventTime(e)}
       </span>
       {big&&<span style={{display:'flex',alignItems:'center',gap:10,fontWeight:800,fontSize:30}}><Icon name="pin" size={30} color={C.navy}/>{e.local||'Local a confirmar'}</span>}
     </div>
@@ -177,13 +187,10 @@ export default function PublicAgendaArt({month,year,events,format,style,kind,cal
       {entries.map((e,i)=>{
         const h=119,top=421+i*139,fg=i===3?C.navy:'#fff';
         return <div key={e.id} style={{position:'absolute',left:48,top,width:984,height:h,display:'flex',borderRadius:18,overflow:'hidden',background:'rgba(255,255,255,.92)'}}>
-          <div style={{width:134,flexShrink:0,background:colors[i],color:fg,display:'flex',alignItems:'center',justifyContent:'center',flexDirection:'column',gap:5,padding:'8px 0',boxSizing:'border-box',overflow:'hidden'}}>
-            <span style={{fontFamily:FONT_BLOCK,fontSize:51,lineHeight:1,display:'block'}}>{dayOf(e.inicio)}</span>
-            <span style={{fontFamily:FONT_BLOCK,fontSize:19,lineHeight:1,display:'block',whiteSpace:'nowrap'}}>{weekDay(e.inicio)}</span>
-          </div>
+          <DateBadge e={e} h={h} width={134} bg={colors[i]} fg={fg}/>
           <div style={{flex:1,minWidth:0,padding:'0 26px',display:'flex',justifyContent:'center',flexDirection:'column',gap:7,color:C.navy}}>
             <div style={{fontWeight:900,fontSize:32,lineHeight:1.05,overflowWrap:'anywhere'}}>{normalizeEventTitle(e.atividade)}</div>
-            <div style={{display:'flex',alignItems:'center',gap:10,fontWeight:900,fontSize:23}}><Icon name="clock" size={27} color={C.navy}/>{clock(e.inicio)}{e.termino?' - '+clock(e.termino):''}</div>
+            <div style={{display:'flex',alignItems:'center',gap:10,fontWeight:900,fontSize:23}}><Icon name="clock" size={27} color={C.navy}/>{eventTime(e)}</div>
           </div>
           <div style={{width:105,display:'flex',alignItems:'center',justifyContent:'center'}}>
             <div style={{height:79,width:79,borderRadius:'50%',background:['#ffeaec','#e6efff','#e1f7ec','#fff4ce'][i],display:'flex',alignItems:'center',justifyContent:'center'}}>
